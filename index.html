@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ENG. Hashem Kayyali — Digital Business Card</title>
+  <meta name="description" content="Eng. Hashem Kayyali — Software Engineer. Digital business card with quick actions, social links, and portfolio preview." />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#7C3AED" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0215" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter','system-ui','ui-sans-serif','Segoe UI','Roboto','Helvetica Neue','Arial','Noto Sans','Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol'],
+            mono: ['JetBrains Mono','ui-monospace','SFMono-Regular','Menlo','Monaco','Consolas','Liberation Mono','Courier New','monospace']
+          },
+          colors: {
+            brand: {50:'#F6EEFF',100:'#ECDCFF',200:'#D7B7FE',300:'#C393FD',400:'#A966FB',500:'#8B5CF6',600:'#7C3AED',700:'#6D28D9',800:'#5B21B6',900:'#4C1D95'},
+            night: {900:'#0B0215',800:'#13052A',700:'#1C0B3D',600:'#261053'}
+          },
+          boxShadow: {
+            glow: '0 0 10px rgba(168,85,247,.7), 0 0 40px rgba(168,85,247,.45), 0 0 80px rgba(147,51,234,.35)'
+          },
+          animation: {
+            rise: 'rise .7s ease-out forwards',
+            slowPulse: 'slowPulse 4s ease-in-out infinite'
+          },
+          keyframes: {
+            rise: { '0%':{opacity:0,transform:'translateY(16px) scale(.98)'}, '100%':{opacity:1,transform:'translateY(0) scale(1)'}},
+            slowPulse: { '0%,100%':{boxShadow:'0 0 8px rgba(168,85,247,.6), 0 0 30px rgba(168,85,247,.35)'}, '50%':{boxShadow:'0 0 16px rgba(168,85,247,1), 0 0 60px rgba(147,51,234,.55)'} }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root{ color-scheme: light dark; }
+    ::selection{ background: rgba(124,58,237,.35); }
+
+    /* =========================
+       HYPER BACKGROUND (more motion, same palette)
+       Layers: stars (twinkle), ribbons (conic gradients spinning), orbs (float)
+       All GPU-accelerated, motion-safe toggle below.
+    ========================== */
+    .bg-hyper{ position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:-1; background:#0B0215; }
+
+    /* Stars layer */
+    .stars, .stars:before, .stars:after{
+      content:""; position:absolute; inset:-50%; background-image:
+        radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,.45) 0, transparent 60%),
+        radial-gradient(1.5px 1.5px at 60% 70%, rgba(255,255,255,.35) 0, transparent 60%),
+        radial-gradient(1.2px 1.2px at 80% 20%, rgba(255,255,255,.30) 0, transparent 60%),
+        radial-gradient(1.4px 1.4px at 30% 80%, rgba(255,255,255,.28) 0, transparent 60%),
+        radial-gradient(1.2px 1.2px at 45% 45%, rgba(255,255,255,.25) 0, transparent 60%);
+      background-repeat:repeat;
+      animation: twinkle 28s linear infinite;
+      opacity:.35; filter:saturate(110%);
+    }
+    .stars:before{ animation-duration: 36s; opacity:.25; }
+    .stars:after{ animation-duration: 48s; opacity:.2; }
+    @keyframes twinkle{ from{ transform: translate3d(0,0,0); } to{ transform: translate3d(-4%, -6%, 0); } }
+
+    /* Ribbons layer (color waves using conic-gradient + mask) */
+    .ribbons, .ribbons:before{
+      content:""; position:absolute; inset:-10vmax; border-radius:50%; filter: blur(22px) saturate(120%);
+      background: conic-gradient(from 0deg, rgba(124,58,237,.0) 0 5%, rgba(124,58,237,.35) 12%, rgba(99,102,241,.28) 28%, rgba(168,85,247,.25) 42%, rgba(236,72,153,.15) 55%, rgba(124,58,237,.0) 70% 100%);
+      -webkit-mask: radial-gradient(circle at 50% 50%, rgba(0,0,0,.9) 40%, rgba(0,0,0,0) 63%);
+              mask: radial-gradient(circle at 50% 50%, rgba(0,0,0,.9) 40%, rgba(0,0,0,0) 63%);
+      mix-blend-mode: screen; opacity:.6; animation: spinCW 40s linear infinite;
+    }
+    .ribbons:before{ animation: spinCCW 55s linear infinite; opacity:.5; }
+    @keyframes spinCW{ to{ transform: rotate(360deg) scale(1.02); } }
+    @keyframes spinCCW{ to{ transform: rotate(-360deg) scale(1.01); } }
+
+    /* Floating orbs */
+    .orb{ position:absolute; border-radius:9999px; filter: blur(28px) saturate(130%); mix-blend-mode: screen; opacity:.75; }
+    .orb.a{ width:32vmin; height:32vmin; left:-6vmin; top:8vmin; background:radial-gradient(circle at 30% 30%, rgba(168,85,247,.85), rgba(99,102,241,.25) 60%, transparent 70%); animation: float1 22s ease-in-out infinite; }
+    .orb.b{ width:30vmin; height:30vmin; right:-5vmin; bottom:10vmin; background:radial-gradient(circle at 60% 40%, rgba(192,132,252,.8), rgba(59,130,246,.2) 60%, transparent 70%); animation: float2 24s ease-in-out infinite; }
+    .orb.c{ width:26vmin; height:26vmin; left:50%; top:60%; transform:translate(-50%,-50%); background:radial-gradient(circle at 40% 50%, rgba(236,72,153,.30), rgba(147,51,234,.18) 60%, transparent 72%); animation: float3 26s ease-in-out infinite; }
+    @keyframes float1{ 50%{ transform: translate(4vmin,-2vmin); } }
+    @keyframes float2{ 50%{ transform: translate(-3vmin,3vmin); } }
+    @keyframes float3{ 50%{ transform: translate(-52%,-48%) scale(1.06); } }
+
+    /* Motion safety */
+    @media (prefers-reduced-motion: reduce){
+      .stars, .ribbons, .ribbons:before, .orb{ animation: none !important; }
+    }
+
+    /* Helpers */
+    .text-glow{ text-shadow:0 0 16px rgba(168,85,247,.65); }
+  </style>
+</head>
+
+<body class="min-h-screen bg-night-900 text-white antialiased">
+  <!-- HYPER BACKGROUND (no QR section anywhere) -->
+  <div class="bg-hyper" aria-hidden="true">
+    <div class="stars"></div>
+    <div class="ribbons"></div>
+    <span class="orb a"></span>
+    <span class="orb b"></span>
+    <span class="orb c"></span>
+  </div>
+
+  <main class="relative mx-auto max-w-5xl px-5 py-10 sm:px-8 lg:px-10">
+    <!-- Header: brand + motion toggle only -->
+    <header class="flex items-center justify-between gap-4 mb-8">
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-xl bg-brand-600/20 border border-brand-500/20 flex items-center justify-center shadow-glow">
+          <i class="fa-solid fa-microchip -code text-brand-300" aria-hidden="true"></i>
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-widest text-white/50">Digital Card</p>
+          <h1 class="text-xl font-bold leading-tight">ENG. Hashem Kayyali</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        
+      </div>
+    </header>
+
+    <!-- HERO (single column, full width) -->
+    <section class="relative rounded-3xl border border-white/10 bg-white/5 backdrop-blur-sm p-6 sm:p-8 shadow-glow animate-rise">
+      <div class="flex flex-col sm:flex-row gap-6 sm:gap-8">
+        <div class="shrink-0">
+          <img src="https://i.ibb.co/Zp39Wbh2/IMG-7113.jpg" alt="Portrait of Hashem Kayyali" class="h-28 w-28 sm:h-32 sm:w-32 rounded-2xl object-cover ring-4 ring-brand-600/30 shadow-lg animate-slowPulse" />
+        </div>
+        <div class="flex-1 min-w-0">
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Hashem Kayyali</h2>
+          <p class="text-brand-200/90 mt-1 text-lg">Software | Technical Engineer</p>
+          <div class="mt-5 flex flex-wrap gap-2 text-xs font-medium">
+            <span class="rounded-full bg-brand-600/20 px-3 py-1 border border-brand-500/30">Full‑Stack Websites</span>
+            <span class="rounded-full bg-brand-600/20 px-3 py-1 border border-brand-500/30">Desktop Apps — C#/.NET</span>
+                        <span class="rounded-full bg-brand-600/20 px-3 py-1 border border-brand-500/30">UI/UX Designer</span>
+            <span class="rounded-full bg-brand-600/20 px-3 py-1 border border-brand-500/30">Mobile Apps</span>
+            <span class="rounded-full bg-brand-600/20 px-3 py-1 border border-brand-500/30">Electronics & Interactive Hardware</span>
+            <span class="rounded-full bg-brand-600/20 px-3 py-1 border border-brand-500/30">
+Technical Operations Engineer</span>
+          </div>
+          <div class="mt-6 flex flex-col sm:flex-row gap-3">
+            <a href="mailto:Hashemkayyali99@gmail.com" class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-brand-800 px-5 py-3 font-semibold shadow-lg hover:from-brand-500 hover:to-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500/60" aria-label="Contact by Email">
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+              Email 
+            </a>
+            <a href="tel:+962786009370" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 font-semibold hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-brand-500/60" aria-label="Call Hashem">
+              <i class="fa-solid fa-phone" aria-hidden="true"></i>
+              Call
+            </a>
+            <button id="saveVcfBtn" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 font-semibold hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-brand-500/60" aria-label="Save contact to phone">
+              <i class="fa-solid fa-address-card" aria-hidden="true"></i>
+              Save Contact
+            </button>
+            <button id="shareBtn" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 font-semibold hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-brand-500/60" aria-label="Share card">
+              <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
+              Share
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-4 text-center"><div class="text-2xl font-extrabold">11+</div><div class="text-xs text-white/70">Active Projects</div></div>
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-4 text-center"><div class="text-2xl font-extrabold">20+</div><div class="text-xs text-white/70">Companies Served</div></div>
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-4 text-center"><div class="text-2xl font-extrabold">5</div><div class="text-xs text-white/70">Core Stacks</div></div>
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-4 text-center"><div class="text-2xl font-extrabold">100%</div><div class="text-xs text-white/70">Client‑first UX</div></div>
+      </div>
+    </section>
+
+    <!-- SOCIAL (vertical rectangles) -->
+    <section class="mt-10">
+      <h3 class="text-xl font-bold">Connect with Me</h3>
+      <p class="text-white/70 text-sm mt-1">Official profiles and direct contact channels.</p>
+      <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <a href="https://www.linkedin.com/in/hashem-kayyali-a4852a2b7/" target="_blank" rel="noopener" class="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-brand-500/50">
+          <span class="w-12 h-12 inline-flex items-center justify-center rounded-xl bg-gradient-to-br from-brand-600 to-brand-800 shadow-md"><i class="fab fa-linkedin text-xl" aria-hidden="true"></i></span>
+          <div class="min-w-0"><div class="font-semibold">LinkedIn</div><div class="text-sm text-white/70 truncate">hashem-kayyali</div></div>
+          <i class="fa-solid fa-arrow-right ml-auto opacity-60 group-hover:translate-x-1 transition-transform" aria-hidden="true"></i>
+        </a>
+        <a href="tel:+962786009370" class="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-brand-500/50">
+          <span class="w-12 h-12 inline-flex items-center justify-center rounded-xl bg-gradient-to-br from-brand-600 to-brand-800 shadow-md"><i class="fa-solid fa-phone text-xl" aria-hidden="true"></i></span>
+          <div class="min-w-0"><div class="font-semibold">Phone</div><div class="text-sm text-white/70 truncate">+962 78 600 9370</div></div>
+          <i class="fa-solid fa-arrow-right ml-auto opacity-60 group-hover:translate-x-1 transition-transform" aria-hidden="true"></i>
+        </a>
+        <a href="https://www.instagram.com/hashemkayyali/" target="_blank" rel="noopener" class="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-brand-500/50">
+          <span class="w-12 h-12 inline-flex items-center justify-center rounded-xl bg-gradient-to-br from-brand-600 to-brand-800 shadow-md"><i class="fab fa-instagram text-xl" aria-hidden="true"></i></span>
+          <div class="min-w-0"><div class="font-semibold">Instagram</div><div class="text-sm text-white/70 truncate">@hashemkayyali</div></div>
+          <i class="fa-solid fa-arrow-right ml-auto opacity-60 group-hover:translate-x-1 transition-transform" aria-hidden="true"></i>
+        </a>
+        <a href="https://www.facebook.com/share/1MRWVRqUSh/?mibextid=wwXIfr" target="_blank" rel="noopener" class="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-brand-500/50">
+          <span class="w-12 h-12 inline-flex items-center justify-center rounded-xl bg-gradient-to-br from-brand-600 to-brand-800 shadow-md"><i class="fab fa-facebook text-xl" aria-hidden="true"></i></span>
+          <div class="min-w-0"><div class="font-semibold">Facebook</div><div class="text-sm text-white/70 truncate">Public page</div></div>
+          <i class="fa-solid fa-arrow-right ml-auto opacity-60 group-hover:translate-x-1 transition-transform" aria-hidden="true"></i>
+        </a>
+        <a href="https://bike-jo.com/" target="_blank" rel="noopener" class="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-brand-500/50">
+          <span class="w-12 h-12 inline-flex items-center justify-center rounded-xl bg-gradient-to-br from-brand-600 to-brand-800 shadow-md"><i class="fa-solid fa-globe text-xl" aria-hidden="true"></i></span>
+          <div class="min-w-0"><div class="font-semibold">Website</div><div class="text-sm text-white/70 truncate">bike-jo.com</div></div>
+          <i class="fa-solid fa-arrow-right ml-auto opacity-60 group-hover:translate-x-1 transition-transform" aria-hidden="true"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- HIGHLIGHTS -->
+    <section class="mt-12">
+      <h3 class="text-xl font-bold">Domains | Experiences</h3>
+      <p class="text-white/70 text-sm mt-1">What I actually build — hardware + software, end‑to‑end.</p>
+      <div class="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- 1) Electronics & Interactive Hardware -->
+        <article class="group rounded-2xl border border-white/10 bg-white/5 p-4 hover:bg-white/10 transition-colors">
+          <header class="flex items-center gap-3">
+            <span class="h-10 w-10 rounded-lg bg-brand-600/20 border border-brand-500/30 inline-flex items-center justify-center">
+              <i class="fa-solid fa-microchip text-brand-300" aria-hidden="true"></i>
+            </span>
+            <h4 class="font-semibold">Electronics & Interactive Hardware</h4>
+          </header>
+          <p class="mt-2 text-sm text-white/70">Engineering, design, and implementation of integrated interactive systems combining sensors, microcontrollers, and dynamic lighting—from concept and design to on-site deployment. Focus on games and experiences such as Bike Beam and Basket Game, with high reliability and compelling visual results.</p>
+         
+        </article>
+
+        <!-- 2) Full‑Stack Websites (PHP + React) -->
+        <article class="group rounded-2xl border border-white/10 bg-white/5 p-4 hover:bg-white/10 transition-colors">
+          <header class="flex items-center gap-3">
+            <span class="h-10 w-10 rounded-lg bg-brand-600/20 border border-brand-500/30 inline-flex items-center justify-center">
+              <i class="fa-solid fa-globe text-brand-300" aria-hidden="true"></i>
+            </span>
+            <h4 class="font-semibold">Full‑Stack Websites</h4>
+          </header>
+          <p class="mt-2 text-sm text-white/70">Full-stack web development covering React UIs, REST/JSON APIs, PostgreSQL/MySQL database design, e-commerce stores and landing pages, and .NET-based Leader Panels.</p>
+          <ul class="mt-3 text-xs text-white/60 space-y-1 list-disc pl-5">
+          
+        </article>
+
+        <!-- 3) Mobile Apps (Flutter) -->
+        <article class="group rounded-2xl border border-white/10 bg-white/5 p-4 hover:bg-white/10 transition-colors">
+          <header class="flex items-center gap-3">
+            <span class="h-10 w-10 rounded-lg bg-brand-600/20 border border-brand-500/30 inline-flex items-center justify-center">
+              <i class="fa-brands fa-android text-brand-300" aria-hidden="true"></i>
+            </span>
+            <h4 class="font-semibold">Mobile Apps </h4>
+          </header>
+          <p class="mt-2 text-sm text-white/70">iOS and Android apps with Flutter—from UI/UX through backend: feature development and integrations, REST API design, database work, and preparing releases for the app stores.</p>
+         
+        </article>
+
+        <!-- 4) Desktop Apps (C#/.NET) -->
+        <article class="group rounded-2xl border border-white/10 bg-white/5 p-4 hover:bg-white/10 transition-colors">
+          <header class="flex items-center gap-3">
+            <span class="h-10 w-10 rounded-lg bg-brand-600/20 border border-brand-500/30 inline-flex items-center justify-center">
+              <i class="fa-solid fa-desktop text-brand-300" aria-hidden="true"></i>
+            </span>
+            <h4 class="font-semibold">Desktop Apps — C#/.NET</h4>
+          </header>
+          <p class="mt-2 text-sm text-white/70">Desktop applications and enterprise systems with C#/.NET and Unity, covering POS, admin/reporting panels, and multi-domain company systems. Includes WPF/WinUI interfaces, TCP/HTTP integrations for networked device control, and database connectivity with role management and workflows.</p>
+         
+        </article>
+      </div>
+    </section>
+
+    <!-- ACTIONS -->
+    <section class="mt-12 rounded-3xl border border-white/10 bg-white/5 p-6">
+      <h3 class="text-xl font-bold">One‑Tap Actions</h3>
+      <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <button data-copy="Hashemkayyali99@gmail.com" class="copy-btn group flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-4 hover:bg-white/10"><i class="fa-solid fa-copy text-brand-300" aria-hidden="true"></i><span>Email</span><code class="ml-auto rounded bg-black/30 px-2 py-1 text-xs font-mono">copy</code></button>
+        <button data-copy="+962786009370" class="copy-btn group flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-4 hover:bg-white/10"><i class="fa-solid fa-copy text-brand-300" aria-hidden="true"></i><span>Phone</span><code class="ml-auto rounded bg-black/30 px-2 py-1 text-xs font-mono">copy</code></button>
+        <button data-copy="https://bike-jo.com/" class="copy-btn group flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-4 hover:bg-white/10"><i class="fa-solid fa-copy text-brand-300" aria-hidden="true"></i><span>Website</span><code class="ml-auto rounded bg-black/30 px-2 py-1 text-xs font-mono">copy</code></button>
+      </div>
+      <p id="copyToast" class="sr-only">Copied to clipboard</p>
+    </section>
+
+    <footer class="mt-12 pb-8 text-center text-xs text-white/60"><p>&copy; <span id="year"></span> Hashem Kayyali.</p></footer>
+  </main>
+
+  <script>
+    const $ = (s, c=document) => c.querySelector(s);
+    const $$ = (s, c=document) => Array.from(c.querySelectorAll(s));
+
+    // Reduce Motion toggle: disables background animations
+    const reduceMotionBtn = $('#reduceMotionBtn');
+    let reduced = false;
+    reduceMotionBtn.addEventListener('click', () => {
+      reduced = !reduced;
+      reduceMotionBtn.setAttribute('aria-pressed', String(reduced));
+      const styleId = 'reduce-style';
+      let style = document.getElementById(styleId);
+      if (reduced) {
+        style = document.createElement('style');
+        style.id = styleId;
+        style.textContent = '.stars,.ribbons,.ribbons:before,.orb{animation:none !important}';
+        document.head.appendChild(style);
+      } else if (style) { style.remove(); }
+    });
+
+    // Year
+    $('#year').textContent = new Date().getFullYear();
+
+    // Copy buttons
+    const toast = $('#copyToast');
+    $$('.copy-btn').forEach(btn => btn.addEventListener('click', async ()=>{
+      const val = btn.getAttribute('data-copy');
+      try{ await navigator.clipboard.writeText(val); toast.classList.remove('sr-only'); toast.textContent = 'Copied: ' + val; setTimeout(()=>toast.classList.add('sr-only'), 1600);}catch(e){ alert('Copy failed. ' + e.message); }
+    }));
+
+    // vCard save
+    const saveVcfBtn = $('#saveVcfBtn');
+    if (saveVcfBtn) saveVcfBtn.addEventListener('click', () => {
+      const vcf = [
+        'BEGIN:VCARD','VERSION:3.0','N:Kayyali;Hashem;;;','FN:ENG. Hashem Kayyali','TITLE:Software Engineer','TEL;TYPE=CELL:+962786009370','EMAIL;TYPE=INTERNET:Hashemkayyali99@gmail.com','URL:https://bike-jo.com/','END:VCARD' 
+      ].join('\n');
+      const blob = new Blob([vcf], { type: 'text/vcard' });
+      const url = URL.createObjectURL(blob); const a = document.createElement('a');
+      a.href = url; a.download = 'Hashem-Kayyali.vcf'; a.click(); URL.revokeObjectURL(url);
+    });
+
+    // Share link
+    const shareBtn = $('#shareBtn');
+    if (shareBtn) shareBtn.addEventListener('click', async ()=>{
+      const shareData = { title: 'ENG. Hashem Kayyali — Digital Card', text: 'Contact Hashem Kayyali — Software Engineer', url: location.href };
+      if (navigator.share) { try{ await navigator.share(shareData);}catch(_){} } else { try{ await navigator.clipboard.writeText(shareData.url); alert('Link copied!'); }catch(_){ alert(shareData.url); } }
+    });
+  </script>
+</body>
+</html>
